@@ -761,6 +761,18 @@
       "bluepill:GND.1",
       "black",
       []
+    ],
+    [
+      "bluepill:A9",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "bluepill:A10",
+      "$serialMonitor:TX",
+      "",
+      []
     ]
   ]
 }
