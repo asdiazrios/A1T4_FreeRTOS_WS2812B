@@ -7,3 +7,6 @@
 
 # Entregables generados
 *.zip
+
+# HTML intermedio del generador de PDF
+docs/A1T4_Documentacion.html
