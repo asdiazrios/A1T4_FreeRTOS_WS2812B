@@ -1,0 +1,9 @@
+# Compilación y librerías descargadas por PlatformIO
+.pio/
+
+# Configuración local de VS Code (generada por PlatformIO, con rutas absolutas)
+.vscode/*
+!.vscode/extensions.json
+
+# Entregables generados
+*.zip
