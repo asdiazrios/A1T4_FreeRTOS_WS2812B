@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "author": "Ana Shanty Diaz Rios",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-stm32-bluepill",
+      "id": "bluepill",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb1",
+      "top": -120,
+      "left": -700,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb2",
+      "top": -120,
+      "left": -660,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb3",
+      "top": -120,
+      "left": -620,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb4",
+      "top": -120,
+      "left": -580,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb5",
+      "top": -120,
+      "left": -540,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb6",
+      "top": -120,
+      "left": -500,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb7",
+      "top": -120,
+      "left": -460,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb8",
+      "top": -120,
+      "left": -420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb9",
+      "top": -120,
+      "left": -380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb10",
+      "top": -120,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb11",
+      "top": -120,
+      "left": -300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb12",
+      "top": -120,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb13",
+      "top": -120,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb14",
+      "top": -120,
+      "left": -180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb15",
+      "top": -120,
+      "left": -140,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb16",
+      "top": -60,
+      "left": -140,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb17",
+      "top": -60,
+      "left": -180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb18",
+      "top": -60,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb19",
+      "top": -60,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb20",
+      "top": -60,
+      "left": -300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb21",
+      "top": -60,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb22",
+      "top": -60,
+      "left": -380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb23",
+      "top": -60,
+      "left": -420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb24",
+      "top": -60,
+      "left": -460,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb25",
+      "top": -60,
+      "left": -500,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb26",
+      "top": -60,
+      "left": -540,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb27",
+      "top": -60,
+      "left": -580,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb28",
+      "top": -60,
+      "left": -620,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb29",
+      "top": -60,
+      "left": -660,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb30",
+      "top": -60,
+      "left": -700,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "bluepill:A7",
+      "rgb1:DIN",
+      "green",
+      []
+    ],
+    [
+      "rgb1:DOUT",
+      "rgb2:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb1:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb1:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb2:DOUT",
+      "rgb3:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb2:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb2:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb3:DOUT",
+      "rgb4:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb3:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb3:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb4:DOUT",
+      "rgb5:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb4:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb4:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb5:DOUT",
+      "rgb6:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb5:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb5:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb6:DOUT",
+      "rgb7:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb6:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb6:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb7:DOUT",
+      "rgb8:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb7:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb7:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb8:DOUT",
+      "rgb9:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb8:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb8:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb9:DOUT",
+      "rgb10:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb9:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb9:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb10:DOUT",
+      "rgb11:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb10:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb10:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb11:DOUT",
+      "rgb12:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb11:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb11:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb12:DOUT",
+      "rgb13:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb12:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb12:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb13:DOUT",
+      "rgb14:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb13:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb13:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb14:DOUT",
+      "rgb15:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb14:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb14:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb15:DOUT",
+      "rgb16:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb15:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb15:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb16:DOUT",
+      "rgb17:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb16:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb16:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb17:DOUT",
+      "rgb18:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb17:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb17:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb18:DOUT",
+      "rgb19:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb18:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb18:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb19:DOUT",
+      "rgb20:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb19:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb19:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb20:DOUT",
+      "rgb21:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb20:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb20:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb21:DOUT",
+      "rgb22:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb21:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb21:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb22:DOUT",
+      "rgb23:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb22:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb22:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb23:DOUT",
+      "rgb24:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb23:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb23:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb24:DOUT",
+      "rgb25:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb24:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb24:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb25:DOUT",
+      "rgb26:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb25:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb25:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb26:DOUT",
+      "rgb27:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb26:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb26:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb27:DOUT",
+      "rgb28:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb27:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb27:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb28:DOUT",
+      "rgb29:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb28:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb28:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb29:DOUT",
+      "rgb30:DIN",
+      "blue",
+      []
+    ],
+    [
+      "rgb29:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb29:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rgb30:VDD",
+      "bluepill:5V.1",
+      "red",
+      []
+    ],
+    [
+      "rgb30:VSS",
+      "bluepill:GND.1",
+      "black",
+      []
+    ]
+  ]
+}
