@@ -7,6 +7,10 @@
  * Tareas:
  *   TaskRainbow   (prioridad 2): calcula y envía el arcoíris cada 20 ms.
  *   TaskHeartbeat (prioridad 1): parpadea el LED de PC13 cada 500 ms.
+ *
+ * Este es el programa para la placa REAL. En el simulador Wokwi FreeRTOS no
+ * puede arrancar tareas en STM32; para simular se usa src/simulacion/
+ * (ver README, sección 8).
  */
 #include <Arduino.h>
 #include <STM32FreeRTOS.h>
@@ -26,6 +30,18 @@
 // Objeto de la tira: 30 LEDs, pin PA7, orden de color GRB, 800 kHz.
 Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
 
+// Envía los colores a la tira con las interrupciones deshabilitadas.
+// En STM32, Adafruit NeoPixel genera la señal reprogramando SysTick a 1.25 us
+// sin apagar interrupciones. SysTick es también el tick del HAL y de FreeRTOS
+// (y antes de arrancar el scheduler tiene la prioridad más alta), así que su
+// interrupción se dispararía en cada bit y deformaría la señal. El envío dura
+// ~0.9 ms (30 LEDs x 24 bits x 1.25 us), menos de un tick de FreeRTOS.
+static void showStrip() {
+  noInterrupts();
+  strip.show();
+  interrupts();
+}
+
 // ---------------- Tarea 1: arcoíris ----------------
 static void TaskRainbow(void *pvParameters) {
   (void)pvParameters;
@@ -40,13 +56,7 @@ static void TaskRainbow(void *pvParameters) {
       strip.setPixelColor(i, strip.gamma32(strip.ColorHSV(hue)));
     }
 
-    // show() genera la señal de 800 kHz por software usando SysTick, el mismo
-    // temporizador que usa FreeRTOS como tick. La sección crítica evita que la
-    // interrupción del tick (o un cambio de contexto) deforme la trama de bits.
-    // Dura ~0.9 ms (30 LEDs x 24 bits x 1.25 us).
-    taskENTER_CRITICAL();
-    strip.show();
-    taskEXIT_CRITICAL();
+    showStrip();                                 // envía el cuadro a la tira
 
     firstHue += HUE_STEP;                        // desplaza el arcoíris
     vTaskDelay(pdMS_TO_TICKS(RAINBOW_DELAY_MS)); // libera la CPU 20 ms
@@ -76,7 +86,7 @@ void setup() {
   strip.begin();               // configura el pin de datos como salida
   strip.setBrightness(BRIGHTNESS);
   strip.clear();
-  strip.show();                // apaga todos los LEDs al iniciar
+  showStrip();                 // apaga todos los LEDs al iniciar
 
   // xTaskCreate(función, nombre, pila en PALABRAS de 32 bits, parámetro,
   //             prioridad, handle)

@@ -11,8 +11,12 @@
  *       interrupciones, así que la ISR de SysTick se ejecuta en cada bit.
  *   3 = Bit-banging propio con el contador de ciclos DWT->CYCCNT
  *       (Wokwi documenta DWT como implementado) e interrupciones apagadas.
- *   4 = SPI1 (MOSI = PA7) a 2.25 MHz: cada bit WS2812 se codifica en 3 bits
- *       SPI ("100" = 0, "110" = 1). No requiere DMA (Wokwi no simula DMA).
+ *   4 = SPI1 (MOSI = PA7) a 2.25 MHz: cada bit WS2812 se codifica en 4 bits
+ *       SPI ("1000" = 0, "1100" = 1), 2 bits WS2812 por byte, así cada byte
+ *       termina en bajo. No requiere DMA (Wokwi no simula DMA).
+ *   5 = Adafruit NeoPixel desactivando SOLO la interrupción de SysTick (bit
+ *       TICKINT) durante show(). Wokwi no respeta cpsid i (PRIMASK), así que
+ *       noInterrupts() no evita la tormenta de interrupciones de SysTick.
  *
  * Indicadores para saber si show() se queda colgado:
  *   - PC13 parpadea cada 500 ms DESPUÉS de cada envío a la tira.
@@ -29,7 +33,7 @@
 
 static const uint16_t NUM_LEDS = 30;
 
-#if VARIANTE == 1 || VARIANTE == 2
+#if VARIANTE == 1 || VARIANTE == 2 || VARIANTE == 5
 #include <Adafruit_NeoPixel.h>
 Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
 #endif
@@ -78,8 +82,8 @@ static void ws2812Show(const uint8_t *data, size_t n) {
 #endif
 
 #if VARIANTE == 4
-// 9 bytes SPI por LED (24 bits WS2812 x 3 bits SPI = 72 bits) + ceros de reset.
-static uint8_t spiBuf[NUM_LEDS * 9 + 32];
+// 12 bytes SPI por LED (24 bits WS2812 x 4 bits SPI = 96 bits) + ceros de reset.
+static uint8_t spiBuf[NUM_LEDS * 12 + 32];
 
 static void ws2812Init() {
   SPI.setMOSI(PA7);
@@ -89,21 +93,20 @@ static void ws2812Init() {
 }
 
 static void ws2812Show(const uint8_t *data, size_t n) {
+  // Cada bit WS2812 = 4 bits SPI: "1000" (0) o "1100" (1). Un byte SPI lleva
+  // exactamente 2 bits WS2812 y siempre termina en 0, así que las pausas que
+  // hace el SPI entre bytes solo alargan la parte BAJA del bit (tolerado).
   size_t out = 0;
-  uint32_t acc = 0;
-  uint8_t bits = 0;
   for (size_t i = 0; i < n; i++) {
-    for (uint8_t m = 0x80; m; m >>= 1) {
-      acc = (acc << 3) | ((data[i] & m) ? 0b110 : 0b100);
-      bits += 3;
-      while (bits >= 8) {
-        bits -= 8;
-        spiBuf[out++] = (uint8_t)(acc >> bits);
-      }
+    for (uint8_t m = 0x80; m; m >>= 2) {
+      uint8_t hi = (data[i] & m) ? 0xC : 0x8;
+      uint8_t lo = (data[i] & (m >> 1)) ? 0xC : 0x8;
+      spiBuf[out++] = (uint8_t)((hi << 4) | lo);
     }
   }
   while (out < sizeof(spiBuf)) spiBuf[out++] = 0;    // línea en bajo = reset
-  // APB2 = 72 MHz / 32 = 2.25 MHz -> 444 ns por bit SPI.
+  // APB2 = 72 MHz / 32 = 2.25 MHz -> 444 ns por bit SPI:
+  // "0" = 444 ns en alto, "1" = 889 ns en alto, bit completo = 1.78 us.
   SPI.beginTransaction(SPISettings(2250000, MSBFIRST, SPI_MODE0));
   SPI.transfer(spiBuf, sizeof(spiBuf), true);        // solo transmitir
   SPI.endTransaction();
@@ -122,7 +125,7 @@ void setup() {
     grb[i * 3 + 2] = 0;    // B
   }
 
-#if VARIANTE == 1 || VARIANTE == 2
+#if VARIANTE == 1 || VARIANTE == 2 || VARIANTE == 5
   strip.begin();
   strip.setBrightness(255);
   for (uint16_t i = 0; i < NUM_LEDS; i++) strip.setPixelColor(i, strip.Color(255, 0, 0));
@@ -139,6 +142,13 @@ void loop() {
   noInterrupts();
   strip.show();
   interrupts();
+#elif VARIANTE == 5
+  {
+    uint32_t ctrl = SysTick->CTRL;
+    SysTick->CTRL = ctrl & ~SysTick_CTRL_TICKINT_Msk;  // sin interrupción
+    strip.show();
+    SysTick->CTRL = ctrl;                              // la restaura
+  }
 #else
   ws2812Show(grb, sizeof(grb));
 #endif
